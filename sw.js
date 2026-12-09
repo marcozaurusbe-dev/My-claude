@@ -1,5 +1,5 @@
 // Garde les fichiers de l'appli sur le téléphone pour qu'elle marche hors connexion.
-const CACHE = 'mon-appli-v1';
+const CACHE = 'mon-appli-v2';
 const FICHIERS = ['./', 'index.html', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {

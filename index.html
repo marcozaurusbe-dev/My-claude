@@ -37,8 +37,12 @@
       transition: transform .1s;
     }
     .boite:active { transform: scale(.94); }
-    #b1 { background: #f97316; }
-    #b2 { background: #10b981; }
+    #b1 { --couleur: #f97316; }
+    #b2 { --couleur: #10b981; }
+    .boite { background: var(--couleur); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+    .boite.attente { background: #475569; }
+    .boite.go { background: var(--couleur); box-shadow: 0 0 0 6px white, 0 8px 20px rgba(0,0,0,.3); }
+    #stats { font-size: 1rem; opacity: .85; text-align: center; }
     #message {
       min-height: 3em;
       font-size: 1.2rem;
@@ -57,16 +61,72 @@
     <button class="boite" id="b1">Boîte 1</button>
     <button class="boite" id="b2">Boîte 2</button>
   </div>
-  <p id="message">Touche une boîte 👆</p>
+  <p id="message">Touche une boîte pour lancer un essai 👆</p>
+  <p id="stats"></p>
 
   <script>
+    // Test du temps de réaction :
+    // 1) on touche une boîte -> elle devient grise ("Attends…")
+    // 2) après un délai au hasard, elle reprend sa couleur ("TOUCHE !")
+    // 3) on touche -> le temps entre le changement de couleur et le toucher s'affiche en ms.
     const message = document.getElementById('message');
-    document.getElementById('b1').onclick = () => {
-      message.textContent = '🟠 Bonjour depuis la boîte orange !';
-    };
-    document.getElementById('b2').onclick = () => {
-      message.textContent = '🟢 Et voici la boîte verte !';
-    };
+    const stats = document.getElementById('stats');
+    const temps = [];
+    let etat = 'repos';      // repos | attente | go
+    let boiteActive = null;
+    let minuterie = null;
+    let debut = 0;
+
+    function lancer(boite) {
+      etat = 'attente';
+      boiteActive = boite;
+      boite.classList.add('attente');
+      boite.textContent = 'Attends…';
+      message.textContent = '⏳ Attends que la boîte change de couleur…';
+      const delai = 1500 + Math.random() * 2500;
+      minuterie = setTimeout(() => {
+        boite.classList.remove('attente');
+        boite.classList.add('go');
+        boite.textContent = 'TOUCHE !';
+        // Le chrono démarre à l'image où la couleur est réellement affichée.
+        requestAnimationFrame((t) => { debut = t; etat = 'go'; });
+      }, delai);
+    }
+
+    function finir(boite, texte) {
+      boite.classList.remove('attente', 'go');
+      boite.textContent = boite.dataset.nom;
+      etat = 'repos';
+      boiteActive = null;
+      message.textContent = texte;
+    }
+
+    function afficherStats() {
+      const derniers = temps.slice(-5);
+      const moy = Math.round(derniers.reduce((a, b) => a + b, 0) / derniers.length);
+      const meilleur = Math.round(Math.min(...temps));
+      stats.textContent = `Moyenne (5 derniers) : ${moy} ms · Meilleur : ${meilleur} ms · Essais : ${temps.length}`;
+    }
+
+    document.querySelectorAll('.boite').forEach((boite) => {
+      boite.dataset.nom = boite.textContent;
+      // pointerdown = dès que le doigt touche l'écran (plus précis que "click").
+      boite.addEventListener('pointerdown', (e) => {
+        if (etat === 'repos') {
+          lancer(boite);
+        } else if (boite !== boiteActive) {
+          return;
+        } else if (etat === 'attente') {
+          clearTimeout(minuterie);
+          finir(boite, '❌ Trop tôt ! Touche une boîte pour réessayer.');
+        } else if (etat === 'go') {
+          const ms = Math.max(0, e.timeStamp - debut);
+          temps.push(ms);
+          finir(boite, `⚡ ${Math.round(ms)} ms`);
+          afficherStats();
+        }
+      });
+    });
 
     // Active le mode hors connexion
     if ('serviceWorker' in navigator) {
