@@ -24,3 +24,4 @@ Ces fichiers ne sont pas chargés automatiquement : les lire quand c'est utile.
 | `claude-docs/infrastructure.md` | Pour tout ce qui touche au dépôt, à GitHub Pages ou à l'adresse publique. |
 | `claude-docs/applis.md` | Pour savoir quelles applis existent. Le mettre à jour quand une appli est créée ou change d'état. |
 | `claude-docs/decisions.md` | Avant de remettre en cause un choix. Y ajouter une ligne pour chaque choix important. |
+| `claude-docs/dessins.md` | Pour dessiner ou animer un personnage (méthode pixel art, personnages existants). |
