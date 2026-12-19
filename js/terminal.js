@@ -1,7 +1,7 @@
 // Petite console texte, réutilisable par tous les labos.
 //
 // Le labo fournit un objet « gestionnaire » avec :
-//   invite()        -> texte de l'invite (ex. "routeur1>")
+//   invite()        -> texte de l'invite (ex. "router1>")
 //   masque()        -> true pour cacher la saisie (mot de passe)
 //   traiter(ligne)  -> appelé à chaque Entrée ; écrit via terminal.ecrire()
 window.CTF = window.CTF || {};
