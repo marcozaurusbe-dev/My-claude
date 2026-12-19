@@ -72,19 +72,41 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px; }
 .q-points { color: var(--doux); font-size: .85rem; }
 .q-texte { color: var(--texte); }
 .q-consigne { color: var(--accent); margin-top: 8px; font-size: .95rem; }
-.q-indice { margin-top: 10px; color: var(--doux); font-size: .95rem; }
-.q-indice summary { cursor: pointer; }
-.q-indice p { margin-top: 6px; }
 
 .q-reponse { display: flex; gap: 8px; margin-top: 10px; }
 .q-reponse input {
   flex: 1; min-width: 0; padding: 10px; border-radius: 8px; border: 1px solid var(--bord);
   background: #0b1220; color: var(--texte); font: 1rem var(--mono);
 }
-.q-reponse button, .lien-discret { cursor: pointer; font: inherit; }
-.q-reponse button {
-  padding: 10px 16px; border: none; border-radius: 8px; background: var(--accent); color: #052e16; font-weight: 700;
+.lien-discret { cursor: pointer; font: inherit; }
+.bouton, .bouton-second, .bouton-indice, .bouton-langue {
+  cursor: pointer; font: inherit; font-weight: 700; border-radius: 8px; padding: 10px 16px;
 }
+.bouton { border: none; background: var(--accent); color: #052e16; }
+.bouton-second { border: 1px solid var(--bord); background: transparent; color: var(--texte); }
+.bouton-second:hover { border-color: var(--doux); }
+.bouton-indice {
+  margin-top: 10px; padding: 6px 12px; font-size: .9rem; font-weight: 600;
+  border: 1px dashed #facc15; background: transparent; color: #facc15;
+}
+.bouton-langue { padding: 4px 10px; font-size: .85rem; border: 1px solid var(--bord); background: none; color: var(--texte); }
+.entete-droite { display: flex; align-items: center; gap: 14px; }
+.intro-jeu { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.intro-jeu .bouton-second { flex: none; padding: 6px 12px; font-size: .9rem; }
+.q-points small { color: #facc15; }
+.q-indice {
+  margin-top: 10px; padding: 8px 10px; border-left: 3px solid #facc15;
+  background: rgba(250, 204, 21, .08); border-radius: 4px; font-size: .95rem;
+}
+
+/* ---------- Fenêtre de confirmation ---------- */
+.boite-dialogue {
+  margin: auto; max-width: 420px; width: calc(100% - 40px); padding: 22px;
+  background: var(--carte); color: var(--texte); border: 1px solid var(--bord); border-radius: 14px;
+}
+.boite-dialogue::backdrop { background: rgba(2, 6, 23, .7); }
+.boite-dialogue h2 { font-size: 1.2rem; margin-bottom: 8px; }
+.dialogue-boutons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
 .q-reponse.faux { animation: secouer .35s; }
 @keyframes secouer { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
@@ -112,3 +134,49 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px; }
   background: var(--carte); border: 1px solid var(--accent); padding: 12px 20px;
   border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.4); z-index: 10; max-width: 90vw;
 }
+
+/* ---------- Tutoriel (Bit) ---------- */
+.tuto-voile { position: fixed; inset: 0; z-index: 40; }
+.tuto.sans-cible .tuto-voile { background: rgba(2, 6, 23, .7); }
+.questions, .labo { position: relative; }
+.tuto-cible {
+  position: relative; z-index: 41; border-radius: 12px;
+  box-shadow: 0 0 0 4px var(--accent), 0 0 0 9999px rgba(2, 6, 23, .7);
+}
+.entete:has(.tuto-cible) { z-index: 41; }
+.tuto-perso {
+  position: fixed; right: 24px; bottom: 20px; z-index: 42;
+  display: flex; align-items: flex-end; gap: 6px; max-width: min(520px, calc(100vw - 24px));
+  animation: arrivee .6s cubic-bezier(.3, 1.6, .5, 1);
+}
+.tuto.en-haut .tuto-perso { bottom: auto; top: 70px; }
+.tuto.a-gauche .tuto-perso { right: auto; left: 24px; flex-direction: row-reverse; }
+.tuto.a-gauche .tuto-bulle { border-radius: 16px 16px 16px 4px; }
+.tuto-bulle {
+  background: #f8fafc; color: #0f172a; border-radius: 16px 16px 4px 16px; padding: 14px 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45); flex: 1;
+}
+.tuto-bulle.parle { animation: parle .35s ease-out; }
+.tuto-bulle code { background: #0f172a; }
+.tuto-texte { margin-bottom: 12px; }
+.tuto-boutons { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.tuto-boutons .bouton, .tuto-boutons .bouton-second { padding: 6px 14px; }
+.tuto-boutons .bouton-second { color: #334155; border-color: #cbd5e1; }
+.tuto-etape { margin-right: auto; color: #64748b; font-size: .85rem; }
+.bit { width: 96px; flex: none; animation: flotte 2.4s ease-in-out infinite; overflow: visible; }
+.bit-yeux { animation: cligne 4s infinite; transform-origin: 60px 49px; }
+.bit-bras { animation: salue 1.2s ease-in-out infinite; transform-origin: 86px 95px; }
+.bit-antenne { animation: clignote 1.6s infinite; }
+.bit-ombre { animation: ombre 2.4s ease-in-out infinite; transform-origin: 60px 134px; }
+@keyframes flotte { 50% { transform: translateY(-8px); } }
+@keyframes ombre { 50% { transform: scaleX(.8); opacity: .2; } }
+@keyframes cligne { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes salue { 50% { transform: rotate(-35deg); } }
+@keyframes clignote { 50% { fill: #86efac; } }
+@keyframes arrivee { from { transform: translateY(120%); } }
+@keyframes parle { from { transform: scale(.92); opacity: .4; } }
+@media (max-width: 600px) {
+  .tuto-perso { right: 12px; left: 12px; bottom: 12px; max-width: none; }
+  .bit { width: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .tuto *, .tuto-perso { animation: none !important; } }

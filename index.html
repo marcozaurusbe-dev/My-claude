@@ -10,16 +10,21 @@
 <body>
   <header class="entete">
     <a href="#/" class="logo">🚩 Capture the Flag</a>
-    <span id="score-total" class="score"></span>
+    <div class="entete-droite">
+      <span id="score-total" class="score"></span>
+      <button id="langue" class="bouton-langue"></button>
+    </div>
   </header>
 
   <main id="app"></main>
 
   <div id="toast" class="toast" hidden></div>
 
-  <!-- Ordre important : le catalogue et les labos avant app.js -->
+  <!-- Ordre important : i18n d'abord, app.js en dernier -->
+  <script src="js/i18n.js"></script>
   <script src="js/terminal.js"></script>
-  <script src="js/labos/ssh-routeur.js"></script>
+  <script src="js/labos/ssh-router.js"></script>
+  <script src="js/tuto.js"></script>
   <script src="js/catalogue.js"></script>
   <script src="js/app.js"></script>
 </body>

@@ -1,11 +1,13 @@
 # Catégories et jeux
 
-## 🌐 Réseau
+## 🌐 Réseau / Network
 
-### Base de l'administration réseau (`reseau-base`, labo `ssh-routeur`)
+### Base de l'administration réseau (`reseau-base`, labo `ssh-router`)
 
 | # | Question | Validation | Pts |
 |---|---|---|---|
-| 1 | Se connecter en SSH à `routeur1` (admin / admin) | événement `ssh-connecte` | 100 |
-| 2 | Passer en mode enable (mot de passe admin) | événement `mode-enable` | 100 |
-| 3 | Adresse IP de GigabitEthernet0/1 (proposée par Claude, à confirmer) | réponse `10.0.12.1` | 150 |
+| 1 | Trouve router1 : son IP (jeu de piste DNS, `router1.net.lab`) | réponse `10.0.12.1` | 100 |
+| 2 | Se connecter en SSH à router1 (admin / admin) | événement `ssh-connecte` | 100 |
+| 3 | Passer en mode enable (mot de passe admin) | événement `mode-enable` | 100 |
+
+Les valeurs des points sont provisoires (à ajuster plus tard).
