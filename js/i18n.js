@@ -31,7 +31,7 @@ const T = {
   valider: { en: 'Submit', fr: 'Valider' },
   dansConsole: { en: '➜ Do it in the terminal.', fr: '➜ Réponds dans la console.' },
   prendreIndice: { en: (p) => `💡 Hint (−${p} pts)`, fr: (p) => `💡 Indice (−${p} pts)` },
-  indice: { en: 'Hint', fr: 'Indice' },
+  indice: { en: 'Hint:', fr: 'Indice :' },
   confirmIndiceTitre: { en: 'Take the hint?', fr: "Prendre l'indice ?" },
   confirmIndice: {
     en: (p) => `Are you sure? You will lose 50% of this question's points (${p} pts).`,
@@ -39,6 +39,7 @@ const T = {
   },
   oui: { en: 'Yes, show the hint', fr: "Oui, montrer l'indice" },
   annuler: { en: 'Cancel', fr: 'Annuler' },
+  bonneReponse: { en: 'Answer:', fr: 'Réponse :' },
   avecIndice: { en: 'with hint', fr: 'avec indice' },
   flagTrouve: { en: (t, p) => `🚩 Flag captured: ${t} (+${p} pts)`, fr: (t, p) => `🚩 Flag trouvé : ${t} (+${p} pts)` },
   mauvaiseReponse: { en: '❌ That is not the right answer.', fr: "❌ Ce n'est pas la bonne réponse." },

@@ -18,6 +18,8 @@ définit dans l'objet global `CTF`.
 ## Questions
 
 - Elles se débloquent dans l'ordre : une seule ouverte à la fois.
+- Une question résolue est repliée sur sa ligne de titre (`<details>`) : un
+  clic la déplie (énoncé, réponse, indice pris), un autre clic la replie.
 - Validation par **événement** du labo (`{ type: 'evenement', nom }`) ou par
   **réponse tapée** (`{ type: 'reponse', reponses: [...] }`, majuscules et
   espaces ignorés).

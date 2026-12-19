@@ -60,7 +60,15 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px; }
   background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; padding: 14px 16px;
 }
 .question.ouverte { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.question.faite { opacity: .75; }
+.question.faite { opacity: .8; padding: 10px 16px; }
+.question.faite summary { list-style: none; cursor: pointer; }
+.question.faite summary::-webkit-details-marker { display: none; }
+.question.faite summary .q-tete { margin-bottom: 0; }
+.question.faite summary .q-tete::after { content: '▸'; color: var(--doux); transition: transform .15s; }
+.question.faite[open] summary .q-tete { margin-bottom: 8px; }
+.question.faite[open] summary .q-tete::after { transform: rotate(90deg); }
+.question.faite:hover { opacity: 1; }
+.q-solution { margin-top: 8px; color: var(--accent); }
 .question.verrouillee { opacity: .45; }
 .q-tete { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 .q-num {

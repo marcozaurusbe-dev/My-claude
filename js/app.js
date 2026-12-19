@@ -180,10 +180,19 @@
             <p class="q-texte">${t('debloque', i)}</p></article>`;
         }
         const zoneIndice = !q.indice ? '' : e.indice
-          ? `<div class="q-indice"><b>💡 ${t('indice')} :</b> ${tr(q.indice)}</div>`
+          ? `<div class="q-indice"><b>💡 ${t('indice')}</b> ${tr(q.indice)}</div>`
           : etat === 'ouverte'
             ? `<button class="bouton-indice" data-q="${q.id}">${t('prendreIndice', q.points - Math.floor(q.points / 2))}</button>`
             : '';
+        // Question résolue : repliée sur sa ligne de titre, dépliable pour relire.
+        if (etat === 'faite') {
+          return `<details class="question faite"><summary>${tete}</summary>
+            <p class="q-texte">${tr(q.enonce)}</p>
+            ${q.validation.type === 'reponse'
+              ? `<p class="q-solution">✓ ${t('bonneReponse')} <code>${echapper(q.validation.reponses[0])}</code></p>` : ''}
+            ${zoneIndice}
+          </details>`;
+        }
         return `<article class="question ${etat}">${tete}
           <p class="q-texte">${tr(q.enonce)}</p>
           ${etat === 'ouverte' && q.validation.type === 'reponse' ? `
