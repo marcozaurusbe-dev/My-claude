@@ -1,16 +1,19 @@
 # Instructions pour Claude
 
-Je crée des petites applis web (PWA) à installer sur mon téléphone Android.
-Elles doivent fonctionner hors connexion.
+Projet : **Capture the Flag**, une appli web pour apprendre à des collègues
+leur environnement de travail (réseau d'abord) avec des énigmes à résoudre
+dans des labos simulés (console, données à filtrer…).
 
 ## Règles qui valent toujours
 
 - Répondre en français, de façon courte et concrète.
-- Aucune dépendance chargée depuis Internet (CDN) : tout doit marcher hors connexion.
-- Le dépôt est public : jamais de mots de passe, de clés ni de données
-  personnelles, ni dans le code ni dans `claude-docs/`.
-- À chaque mise à jour d'une appli, changer le numéro de version du cache
-  dans son `sw.js`.
+- HTML, CSS et JavaScript simples : pas de framework, pas de compilation,
+  aucune dépendance chargée depuis Internet (CDN).
+- Le dépôt est public : jamais de vrais mots de passe, clés, noms de machines
+  ou données de l'entreprise. Les identifiants des labos (ex. `admin`/`admin`)
+  sont fictifs et n'existent que dans la simulation.
+- Tenir `CLAUDE.md` et `claude-docs/` à jour pendant le travail : dès qu'une
+  info utile apparaît, l'ajouter au bon endroit.
 
 ## Où trouver le reste (`claude-docs/`)
 
@@ -19,9 +22,8 @@ Ces fichiers ne sont pas chargés automatiquement : les lire quand c'est utile.
 | Fichier | Quand le lire |
 |---|---|
 | `claude-docs/a-faire.md` | En début de travail. Le mettre à jour à la fin. |
-| `claude-docs/pwa.md` | Avant de créer ou de modifier une appli. |
-| `claude-docs/workflow.md` | Avant de livrer un changement (test sur téléphone). |
-| `claude-docs/infrastructure.md` | Pour tout ce qui touche au dépôt, à GitHub Pages ou à l'adresse publique. |
-| `claude-docs/applis.md` | Pour savoir quelles applis existent. Le mettre à jour quand une appli est créée ou change d'état. |
+| `claude-docs/jeu.md` | Avant de toucher au code : structure, ajout d'un jeu, d'une question ou d'un labo. |
+| `claude-docs/jeux.md` | Liste des catégories, jeux et questions existants. La tenir à jour. |
+| `claude-docs/workflow.md` | Avant de livrer un changement (tests, PR). |
+| `claude-docs/infrastructure.md` | Pour le dépôt, GitHub Pages ou l'adresse publique. |
 | `claude-docs/decisions.md` | Avant de remettre en cause un choix. Y ajouter une ligne pour chaque choix important. |
-| `claude-docs/dessins.md` | Pour dessiner ou animer un personnage (méthode pixel art, personnages existants). |
