@@ -29,6 +29,13 @@ Astuces d'animation : une pause sur la pose armée, des images très courtes
 | Nom | Style | Fichiers (`dessins/`) |
 |---|---|---|
 | Gontran (guerrier) | Vectoriel SVG, abandonné | `guerrier-gontran.*`, `gontran-*` |
-| Torgrim Pied-d'Enclume (nain) | Pixel art | `torgrim-*` |
+| Torgrim Pied-d'Enclume (nain) | Pixel art (+ version cartoon SVG) | `torgrim-*` |
+
+Version cartoon de Torgrim (2026-12-19) : `torgrim-cartoon.svg/.png`, faite
+à la demande dans le style de Gontran (même fond, contour brun #2b1d14 de 5 px,
+cartouche titre + réplique en bas). Identité gardée : casque rond acier à bord
+cuivre, barbe orange tressée avec perles dorées, tunique verte, hache à double
+tranchant. Rendu SVG → PNG : `pip install cairosvg` (ImageMagick n'a pas de
+moteur SVG ici).
 
 Les personnages doivent être originaux (pas de copie de personnages existants).
