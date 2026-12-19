@@ -12,6 +12,8 @@ dans des labos simulés (console, données à filtrer…).
 - Le dépôt est public : jamais de vrais mots de passe, clés, noms de machines
   ou données de l'entreprise. Les identifiants des labos (ex. `admin`/`admin`)
   sont fictifs et n'existent que dans la simulation.
+- Pour l'instant (expérimentation) : commit et push directement sur `main`,
+  pas de branche ni de PR.
 - Tenir `CLAUDE.md` et `claude-docs/` à jour pendant le travail : dès qu'une
   info utile apparaît, l'ajouter au bon endroit.
 
