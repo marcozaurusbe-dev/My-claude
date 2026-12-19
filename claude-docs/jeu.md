@@ -39,7 +39,8 @@ définit dans l'objet global `CTF`.
 - Interface en anglais par défaut, bouton EN/FR en haut à droite.
 - **Les terminaux et leurs aides restent toujours en anglais**, comme en vrai.
 - Exception : les fichiers « à lire » du labo destinés au joueur (ex.
-  `~/README.txt`) sont bilingues, EN puis FR, dans le fichier lui-même.
+  `~/README.txt`) suivent la langue de l'interface : dans `FICHIERS`,
+  les écrire `{ en: [...], fr: [...] }` au lieu d'un simple tableau.
 
 ## Tutoriel
 
