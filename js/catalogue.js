@@ -35,9 +35,11 @@ CTF.catalogue = [
             titre: { en: 'Find router1', fr: 'Trouve router1' },
             enonce: {
               en: 'You need to work on the node <b>router1</b>, but nobody gave you its address.<br>' +
-                'What is the <b>IP address</b> of router1?',
+                'What is the <b>IP address</b> of router1?<br>' +
+                '<i>Don\'t be afraid to explore the terminal: trying commands never costs points!</i>',
               fr: 'Tu dois intervenir sur le nœud <b>router1</b>, mais personne ne t\'a donné son adresse.<br>' +
-                'Quelle est l\'<b>adresse IP</b> de router1 ?',
+                'Quelle est l\'<b>adresse IP</b> de router1 ?<br>' +
+                '<i>N\'aie pas peur de fouiller dans le terminal : essayer des commandes ne fait jamais perdre de points !</i>',
             },
             validation: { type: 'reponse', reponses: ['10.0.12.1'] },
             indice: {
@@ -52,15 +54,17 @@ CTF.catalogue = [
             points: 100,
             titre: { en: 'Connect to the router', fr: 'Connecte-toi au routeur' },
             enonce: {
-              en: 'Now that you know where router1 is, connect to it over <b>SSH</b>.<br>' +
-                'Username: <code>admin</code><br>Password: <code>admin</code>',
-              fr: 'Maintenant que tu sais où est router1, connecte-toi en <b>SSH</b>.<br>' +
-                "Nom d'utilisateur : <code>admin</code><br>Mot de passe : <code>admin</code>",
+              en: 'Now that you know where router1 is, connect to it over <b>SSH</b> with the user <code>admin</code>.<br>' +
+                'Nobody gave you the password... let\'s hope this router is poorly secured!',
+              fr: 'Maintenant que tu sais où est router1, connecte-toi en <b>SSH</b> avec l\'utilisateur <code>admin</code>.<br>' +
+                'Personne ne t\'a donné le mot de passe... espérons que ce routeur soit mal sécurisé !',
             },
             validation: { type: 'evenement', nom: 'ssh-connecte' },
             indice: {
-              en: 'The command looks like <code>ssh user@address</code>.',
-              fr: 'La commande a la forme <code>ssh utilisateur@adresse</code>.',
+              en: 'The command looks like <code>ssh user@address</code>. Badly secured devices often keep ' +
+                'a default password: try the same word as the username.',
+              fr: 'La commande a la forme <code>ssh utilisateur@adresse</code>. Les équipements mal sécurisés ' +
+                'gardent souvent un mot de passe par défaut : essaie le même mot que le nom d\'utilisateur.',
             },
           },
           {
